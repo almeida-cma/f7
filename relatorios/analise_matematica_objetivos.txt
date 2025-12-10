@@ -1,0 +1,28 @@
+RELATÓRIO DE PERFORMANCE DOS OBJETIVOS (NSGA-II)
+==================================================
+
+1. PARÂMETROS DA OTIMIZAÇÃO
+   - Pesos de Gravidade: {1: 1000, 2: 100, 3: 10, 4: 1}
+   - Capacidade Total: 14400 horas-leito
+   - Meta de Ocupação: 95%
+
+2. OBJETIVO 1: MINIMIZAÇÃO DE RISCO (Score Ponderado)
+   - Score ML (Incerteza): 30,714
+   - Score Oracle (Ideal): 31,684
+   - Degradação por Incerteza: +-3.1%
+
+   DETALHE DA PRIORIZAÇÃO (Espera Média):
+   Gravidade | Mundo ML | Mundo Oracle | Delta
+   ----------|----------|--------------|------
+      G1     |    0.0h  |      0.0h    | +0.0h
+      G2     |   10.4h  |     10.9h    | -0.5h
+      G3     |   22.4h  |     22.2h    | +0.2h
+      G4     |   15.5h  |     13.8h    | +1.7h
+
+3. OBJETIVO 2: EFICIÊNCIA OPERACIONAL
+   - Taxa Ocupação ML: 96.2%
+   - Taxa Ocupação Oracle: 100.3%
+   - Proximidade da Meta (95%): ML desviou 1.2pp
+
+CONCLUSÃO TÉCNICA:
+O Otimizador SUCESSO na priorização: Pacientes G1 esperaram menos que G4.

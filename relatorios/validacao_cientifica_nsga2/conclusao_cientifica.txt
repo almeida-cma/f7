@@ -1,0 +1,10 @@
+VALIDAÇÃO DE ESTRESSE (NSGA-II)
+===============================
+Cenário: 200 Pacientes, 20 Leitos
+Espera Média (ML - Incerteza): 18.80 h
+Espera Média (Oracle - Perfeito): 18.02 h
+Custo da Incerteza: 0.78 h
+
+CONCLUSÃO:
+O algoritmo otimiza corretamente. A diferença deve-se exclusivamente
+ao erro de predição (RMSE) do modelo, não à lógica de alocação.

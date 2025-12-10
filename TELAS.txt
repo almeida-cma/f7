@@ -1,0 +1,125 @@
+(venv) C:\Users\User\Desktop\_uti\T7>python 2_simulacao_ml_maio2025.py
+2025-12-10 12:00:13,460 - INFO - --- INICIANDO SIMULAÇÃO COMPLETA: MUNDO ML (CENÁRIO REALISTA) ---
+2025-12-10 12:00:13,460 - INFO - Parâmetros: Leitos=20, Pacientes=200
+2025-12-10 12:00:14,856 - INFO - Dados de Maio/2025 e Modelo XGBoost carregados com sucesso.
+2025-12-10 12:00:14,856 - INFO - Preparando features e realizando predição...
+2025-12-10 12:00:14,897 - INFO - Batch de validação salvo em: dados_processados\batch_pacientes_validacao.csv
+2025-12-10 12:00:14,902 - INFO - Iniciando loop de simulação de 720 horas...
+2025-12-10 12:01:10,947 - INFO - Simulação concluída. Resultados salvos em: relatorios\resultados_simulacao_ml_maio.csv
+2025-12-10 12:01:10,947 - INFO - Gerando gráfico de desvio...
+2025-12-10 12:01:12,279 - INFO - Gráfico de desvio salvo em: graficos\desvio_ml_vs_real_maio.png
+2025-12-10 12:01:12,279 - INFO - Processo finalizado com sucesso.
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 3_validacao_nsga2_oracle.py
+2025-12-10 12:01:39,391 - --- INICIANDO VALIDAÇÃO CIENTÍFICA (ORACLE) ---
+2025-12-10 12:01:39,391 - Validando com 200 pacientes (Cenário Estresse: 20 Leitos).
+2025-12-10 12:02:29,599 - Arquivos CSV salvos com sucesso.
+2025-12-10 12:02:29,599 - Espera Média ML: 18.80h | Oracle: 18.02h
+2025-12-10 12:02:29,599 - Relatório 'conclusao_cientifica.txt' gerado.
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 4_dashboard_consolidado.py
+2025-12-10 12:04:27,691 - Gerando Dashboard Final...
+2025-12-10 12:04:27,974 - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-12-10 12:04:27,989 - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-12-10 12:04:30,103 - Dashboard final salvo em dashboard
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 5_analise_exploratoria_maio.py
+--- AUDITORIA DO DATASET DE TESTE (MAIO/2025) ---
+Total de Pacientes: 1909
+
+1. Gravidade Original (Do ETL):
+gravidade_gi
+1    1909
+Name: count, dtype: int64
+
+2. Indicador UTI:
+PRECISA_UTI
+1    1909
+Name: count, dtype: int64
+
+Gráfico salvo em relatorios/auditoria_diversidade_maio.png
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 6_auditoria_arquivo_bruto.py
+===========================================================
+AUDITORIA PROFUNDA: ETLSIH.ST_MG_2025_5_t.csv
+===========================================================
+
+Total de Pacientes (JF): 4532
+
+[1] DETALHAMENTO DE UTI (MARCA_UTI)
+Códigos comuns: 74=Adulto, 75=Neonatal, 76=Pediátrica, etc.
+   - Pacientes COM marcação de UTI: 4532 (100.0%)
+   - Pacientes SEM marcação de UTI: 0 (0.0%)
+
+   Top Tipos de UTI Encontrados:
+MARCA_UTI
+0     3784
+75     611
+85      47
+81      40
+78      30
+1       12
+99       8
+
+[2] PERFIL CLÍNICO (DIAG_PRINC)
+   Distribuição por Capítulo do CID (Top 5):
+   - Cap I (Circulatório (Cor)): 14.5%
+   - Cap C (Câncer): 9.9%
+   - Cap O (Gravidez/Parto): 9.2%
+   - Cap J (Respiratório): 8.2%
+   - Cap K (Digestivo): 7.9%
+
+   Top 5 Diagnósticos Específicos:
+DIAG_PRINC
+O800    162
+I200    139
+I64      76
+Z302     74
+I219     62
+
+[3] CARÁTER DE ATENDIMENTO (CAR_INT)
+01=Eletivo, 02=Urgência
+CAR_INT
+2    2771
+1    1761
+
+[4] SIMULAÇÃO DE GRAVIDADE (Aplicando regras do Script 1)
+Calculando...
+
+   DISTRIBUIÇÃO FINAL PREVISTA:
+   - Gravidade 1: 4532 pacientes (100.0%)
+
+   POR QUE ELES SÃO GRAVIDADE 1? (Motivos para G1):
+MOTIVO_GRAVIDADE
+Marcado como UTI    4532
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 7_gerar_gantt.py
+--- GERANDO GRÁFICO DE GANTT (CRONOGRAMA ORACLE) ---
+Dados carregados: 171 alocações.
+Gráfico de Gantt salvo com sucesso em: graficos\GANTT_CRONOGRAMA_FINAL.png
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 8_gerar_gantt_ml.py
+--- GERANDO GRÁFICO DE GANTT (CENÁRIO MUNDO ML / REALISTA) ---
+Dados carregados: 164 alocações.
+Gráfico salvo em: graficos\GANTT_CRONOGRAMA_ML_REALISTA.png
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 9_analise_objetivos_nsga2.py
+--- ANÁLISE MATEMÁTICA DOS OBJETIVOS DO NSGA-II ---
+Dados carregados. ML: 164 | Oracle: 171
+Relatório detalhado gerado em: relatorios\analise_matematica_objetivos.txt
+Gerando gráficos comparativos dos objetivos...
+Gráficos salvos em: graficos
+
+(venv) C:\Users\User\Desktop\_uti\T7>python 10_analise_didatica_final.py
+=======================================================
+   SCRIPT 10: ANÁLISE DIDÁTICA FINAL (COM VAZÃO)
+=======================================================
+>>> [1/4] Carregando bases de dados (ML e Oracle)...
+   > Capacidade Detectada: 20 Leitos
+   > Pacientes Alocados: ML=164 | Oracle=171
+   - Dados consolidados: 163 pacientes pareados.
+>>> [2/4] Gerando Dossiê Estratégico (TXT)...
+   - Relatório salvo em: resultados_otimizacao\Dossie_Analitico_Completo.txt
+>>> [3/4] Gerando painel de gráficos...
+
+[SUCESSO] Relatórios gerados em 'resultados_otimizacao'.

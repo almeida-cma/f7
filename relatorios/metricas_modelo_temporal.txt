@@ -1,0 +1,5 @@
+RESULTADOS FINAIS (COM TRANSFORMAÇÃO LOGARÍTMICA):
+MAE: 2.09 dias
+RMSE: 3.25 dias
+R²: 0.3180
+Obs: A transformação log reduz a sensibilidade a outliers extremos.
